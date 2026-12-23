@@ -34,6 +34,6 @@ TypeScript, Vite, MapLibre GL JS, Three.js, web workers, Python. Data: National 
 Claude Code (AI) wrote the code, processed the data, drafted the text and helped choose the idea.
 
 ## Links
-Live site: TODO
-Repository: TODO
+Live site: https://posted-eta-two.vercel.app
+Repository: https://github.com/suryabhattiprol/posted
 Video: TODO
