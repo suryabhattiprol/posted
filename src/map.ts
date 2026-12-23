@@ -83,14 +83,19 @@ export async function createMap(container: HTMLElement, onBridge: (id: string) =
   map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
   // If the background map service is down, fall back to a plain sheet so the results still show.
   await new Promise<void>((done) => {
-    const giveUp = setTimeout(() => {
-      map.setStyle({ version: 8, sources: {}, layers: [{ id: 'land', type: 'background', paint: { 'background-color': '#f3f3f1' } }] });
-      map.once('styledata', () => done());
-    }, 12000);
-    map.once('load', () => {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
       clearTimeout(giveUp);
       done();
-    });
+    };
+    const giveUp = setTimeout(() => {
+      // Replace the slow style instead of waiting for it to finish.
+      map.once('styledata', finish);
+      map.setStyle({ version: 8, sources: {}, layers: [{ id: 'land', type: 'background', paint: { 'background-color': '#f3f3f1' } }] }, { diff: false, transformStyle: undefined });
+    }, 12000);
+    map.once('load', finish);
   });
   const font = ['Noto Sans Bold'];
   const hasText = Boolean(map.getStyle().glyphs);
