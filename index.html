@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posted</title>
+  <meta name="description" content="Which homes a fire truck cannot reach because of weak bridges, county by county.">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body class="app">
+  <div id="map"></div>
+
+  <header class="bar">
+    <h1 class="logo"><img src="./logo.svg" alt="Posted" width="3914" height="1070"></h1>
+    <button type="button" id="place" class="chip"><span id="place-name">Choose a county</span><em>Change</em></button>
+    <button type="button" id="pick" class="chip truck">
+      <img id="pick-img" alt="">
+      <span><strong id="pick-name">Brule</strong><small id="pick-tons">20.4 tons</small></span>
+      <em>Change</em>
+    </button>
+  </header>
+
+  <aside class="panel">
+    <p id="status" role="status"></p>
+    <section id="overview">
+      <h2 id="headline" aria-live="polite">Loading…</h2>
+      <p id="subline" class="sub"></p>
+      <dl id="results">
+        <div class="cut"><dd id="n-cut">…</dd><dt>homes with no way in</dt></div>
+        <div class="late"><dd id="n-late">…</dd><dt>homes 3+ minutes slower</dt></div>
+      </dl>
+      <p id="unmapped" class="sub small"></p>
+      <div id="list">
+        <h3 id="list-title">Bridges that matter most</h3>
+        <ol id="repairs"></ol>
+        <button type="button" id="more" class="link" hidden>Show more</button>
+        <p id="repair-empty" class="sub" hidden>Fixing any one bridge here would change nothing for this truck.</p>
+      </div>
+    </section>
+    <section id="detail" hidden>
+      <button type="button" id="back" class="link">&lsaquo; All bridges</button>
+      <h2 id="detail-name"></h2>
+      <p id="detail-limit" class="sub"></p>
+      <p id="detail-story"></p>
+      <ul id="detail-key">
+        <li><i class="line-before"></i>Quickest route, if the bridge could take the truck</li>
+        <li><i class="line-after"></i>Route the truck has to take</li>
+      </ul>
+      <a id="detail-sat" target="_blank" rel="noreferrer">See the bridge from above</a>
+    </section>
+    <footer>
+      <span id="source"></span>
+      <a href="./method.html">How this works</a>
+    </footer>
+  </aside>
+
+  <ul class="key">
+    <li><i class="k-sign">8t</i>Bridge too weak, with its limit</li>
+    <li><i class="k-cut"></i>No way in</li>
+    <li><i class="k-late"></i>Slower to reach</li>
+    <li><i class="k-station"></i>Fire station</li>
+  </ul>
+
+  <dialog id="places" aria-label="Choose a county">
+    <div class="p-head">
+      <input id="search" type="search" placeholder="Search a county or state" autocomplete="off">
+      <button type="button" id="places-close" class="link">Close</button>
+    </div>
+    <button type="button" id="nation" class="link">Show all counties on a map of the US</button>
+    <div id="place-list"></div>
+  </dialog>
+
+  <dialog id="garage" aria-labelledby="g-name">
+    <div class="g-top">
+      <p>Choose the truck that is going</p>
+      <button type="button" id="g-close">Close</button>
+    </div>
+    <div class="g-stage">
+      <p id="g-name" class="g-name"></p>
+      <canvas id="stage" aria-label="Rotating model of the selected truck. Drag to turn it."></canvas>
+      <p id="stage-fail" hidden>This browser cannot draw 3D. You can still choose a truck below.</p>
+      <button type="button" id="g-prev" aria-label="Previous truck">&lsaquo;</button>
+      <button type="button" id="g-next" aria-label="Next truck">&rsaquo;</button>
+    </div>
+    <div class="g-info">
+      <p id="g-town"></p>
+      <dl>
+        <div><dt>tons loaded</dt><dd id="g-tons"></dd></div>
+        <div><dt>axles</dt><dd id="g-axles"></dd></div>
+      </dl>
+      <button type="button" id="g-use">Use this truck</button>
+      <a id="g-source" target="_blank" rel="noreferrer">Source for the weight</a>
+    </div>
+    <div id="strip" class="g-strip"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posted: how it works and where it is weak</title>
+  <script type="module" src="/src/method.ts"></script>
+</head>
+<body class="prose">
+  <main>
+    <p><a href="./">Back to the map</a></p>
+    <h1>Method and limits</h1>
+    <h2>The question</h2>
+    <p>Many bridges carry weight limits. Posted asks what follows for a fire truck: which homes it cannot reach, or reaches late, and which bridge repair would help most.</p>
+    <h2>Where the bridge limits come from</h2>
+    <ul>
+      <li><strong>Four Wisconsin counties</strong> (Barron, Buffalo, Trempealeau, Vernon) use the state’s list of posted signs, so the numbers are the ones on the sign.</li>
+      <li><strong>Every other county</strong> uses the federal <a href="https://www.fhwa.dot.gov/bridge/nbi.cfm">National Bridge Inventory</a>. It says which bridges are posted but not what the sign says. The limit shown is estimated from the bridge’s operating rating, the higher of its two load ratings, so the site is more likely to miss a restriction than to invent one. Check the sign before acting.</li>
+    </ul>
+    <h2>The calculation</h2>
+    <ol>
+      <li>Roads in and around each county come from OpenStreetMap and are joined into a graph.</li>
+      <li>Each restricted bridge is matched to the nearest road within 80 metres, preferring a matching road name.</li>
+      <li>A shortest-time search starts from every fire station at once, so the nearest station always responds, including one from a neighbouring county.</li>
+      <li>The search runs with no limits, then again without the bridges too weak for the truck. The difference is the delay.</li>
+      <li>For repairs, each bridge is reopened on its own and the search is run again.</li>
+    </ol>
+    <h2>What is assumed</h2>
+    <ul>
+      <li>Speeds by road type, from 8 mph on tracks to 60 mph on motorways. They are not measured, and turnout time is not included. Compare delays, not arrival times.</li>
+      <li>A truck is over a sign for all vehicles when its gross weight exceeds the number. For signs listing several vehicle classes, the largest number is used.</li>
+      <li>Emergency-vehicle signs limit axles as well as gross weight. Axle loads are estimated: 66% of gross on a single rear axle, or 70% on a tandem.</li>
+      <li>Truck weights are published “weight with water” figures for tenders built for other Wisconsin towns, from CustomFIRE (the 3D models are simplified drawings of CustomFIRE’s photos): <a href="https://www.customfire.com/trucks/brules-tender-pumper/">Brule</a>, <a href="https://www.customfire.com/trucks/boscobel-pumper-tender/">Boscobel</a>, <a href="https://www.customfire.com/trucks/town-of-superiors-tandem-pumper-tender/">Superior</a>, <a href="https://www.customfire.com/trucks/sharons-pumper-tender/">Sharon</a>, <a href="https://www.customfire.com/trucks/new-glaruss-tandem-pumper-tender/">New Glarus</a>. They are not the trucks these counties own. The 43-ton figure is the <a href="https://www.fhwa.dot.gov/bridge/loadrating/fast1410_qa.pdf">federal EV3 rating vehicle</a>.</li>
+    </ul>
+    <h2>Where it is weak</h2>
+    <ul>
+      <li>In the four Wisconsin counties, “homes” are residential building outlines over 800 square feet from FEMA USA Structures, and some are garages or sheds. Elsewhere they are 2020 Census housing units, placed at the centre of their block, so a home near a bridge can land on the wrong side of it.</li>
+      <li>Which station covers which address, mutual aid rules and what each department owns are all ignored.</li>
+      <li>Missing or wrong roads in OpenStreetMap can invent a detour or hide one. The routes have not been checked on the ground.</li>
+      <li>Bridges marked closed are not treated separately; we rely on the road map for closures. Homes that have no mapped route even without any limit are left out of the counts, and the site says how many. Bridges that do not match any road are left out. Outside Wisconsin, private and service roads are not included.</li>
+      <li>Bridge lists can lag behind the signs, and leave out spans under 20 feet.</li>
+      <li>Results are uneven. Most city counties have so many other roads that weak bridges change nothing.</li>
+    </ul>
+    <h2>Data and credits</h2>
+    <ul>
+      <li><a href="https://geodata.bts.gov/">National Bridge Inventory</a> (FHWA, published by the Bureau of Transportation Statistics).</li>
+      <li><a href="https://dotmaps.wi.gov/arcgis/rest/services/agohub/WEIGHT_RESTRICTED_BRIDGES/MapServer/0">WisDOT weight restricted bridges</a>, provided <a href="https://wisconsindot.gov/Documents/doing-bus/gis/WisDOT-GIS-Data-Legal-062021.pdf">as is</a>.</li>
+      <li>Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. The road files in this project are a derived database under the same licence.</li>
+      <li><a href="https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer/51">USGS fire and EMS stations</a>, <a href="https://gis-fema.hub.arcgis.com/pages/usa-structures">FEMA USA Structures</a>, <a href="https://tigerweb.geo.census.gov/">US Census county boundaries and 2020 blocks</a>.</li>
+      <li>Background map: <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles, data from OpenStreetMap.</li>
+      <li>MapLibre GL JS, Three.js; Inter and Barlow typefaces.</li>
+    </ul>
+    <h2>AI use</h2>
+    <p>The code, data processing and most of the text were written with Claude Code, an AI coding assistant, which also helped choose the idea. The routing is ordinary shortest-path search; no model predicts anything.</p>
+  </main>
+</body>
+</html>
